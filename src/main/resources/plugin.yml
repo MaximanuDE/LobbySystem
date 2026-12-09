@@ -1,0 +1,18 @@
+name: LobbySystem
+version: '${version}'
+main: de.maximanu.lobbySystem.LobbySystem
+api-version: '1.21.11'
+load: POSTWORLD
+description: Lobby plugin for Paper and Folia servers
+author: M4xi2312
+folia-supported: true
+permissions:
+  lobbysystem.setspawn:
+    description: Allows setting the lobby spawn
+    default: op
+  lobbysystem.build:
+    description: Allows toggling build mode
+    default: op
+  lobbysystem.reload:
+    description: Allows reloading the plugin config
+    default: op

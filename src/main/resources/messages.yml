@@ -1,0 +1,29 @@
+# LobbySystem messages (MiniMessage). Set a message to "" to disable it.
+
+visibility-enabled: "<#8C7BFF>⚑ <white>Player visibility has been <green>enabled</green>."
+visibility-disabled: "<#8C7BFF>⚑ <white>Player visibility has been <red>disabled</red>."
+# <seconds> = remaining cooldown
+cooldown: "<red>✘ You must wait <yellow><seconds></yellow> second(s) before doing this again!"
+
+# <seconds> = remaining countdown
+pvp-activating: "<gray>🗡 <white>PvP will activate in <green><seconds></green> seconds!"
+pvp-activated: "<gray>🗡 <white>PvP has been <green>activated</green>!"
+pvp-activation-cancelled: ""
+pvp-deactivating: "<gray>🗡 <white>PvP will deactivate in <red><seconds></red> seconds!"
+pvp-deactivated: "<gray>🗡 <white>PvP has been <red>deactivated</red>!"
+pvp-deactivation-cancelled: "<gray>🗡 <white>PvP stays <green>active</green>!"
+# <victim>, <killer> = player names; <victim_head>, <killer_head> = player head icons
+pvp-kill: "<red>☠ <victim_head> <white><victim> was killed by <yellow><killer></yellow>!"
+pvp-death: "<red>☠ <victim_head> <white><victim> died!"
+pvp-blocked: "<red>✘ You can't do this while PvP is active!"
+
+# <server> = proxy server name
+connecting: "<gray>Connecting you to <yellow><server></yellow>..."
+already-connected: "<red>→ You are already connected to <white><server></white>!"
+
+spawn-teleported: "<gray>Teleported to <aqua>spawn</aqua>."
+spawn-set: "<green>✔ Spawn has been set."
+build-enabled: "<green>✔ Build mode <white>enabled</white>."
+build-disabled: "<red>✘ Build mode <white>disabled</white>."
+reloaded: "<green>✔ LobbySystem reloaded."
+player-only: "<red>Only players can use this command."

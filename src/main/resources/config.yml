@@ -1,0 +1,273 @@
+# LobbySystem configuration
+# Every text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+#
+# Items (hotbar items, menu icons, PvP armor) all share the same format:
+#   material: CLOCK              # any Minecraft item id
+#   name: "<yellow>Name"
+#   lore: ["<gray>Line 1", ""]   # optional
+#   glint: false                 # optional, enchantment shimmer
+#   unbreakable: false           # optional
+#   enchantments: {sharpness: 1} # optional
+#   item-model: ""               # optional, e.g. "myserver:server_selector" for resource packs
+# Item tooltips (attributes, enchantments, unbreakable) are always hidden.
+
+join:
+  # Hide the vanilla "X joined/left the game" messages
+  silent-join-quit-messages: true
+  teleport-to-spawn: true
+  # Hotbar slot (0-8) players hold after joining, respawning or dying in PvP
+  held-slot: 0
+  title:
+    enabled: true
+    title: "<bold><gradient:#8FE3FF:#2FA8E0>EXAMPLESMP</gradient></bold>"
+    # <player> = player name
+    subtitle: "<white>Welcome <#5FD3FF><player></#5FD3FF> to <#5FD3FF>play.example.com</#5FD3FF>!"
+    # Durations in ticks (20 ticks = 1 second)
+    fade-in: 10
+    stay: 70
+    fade-out: 20
+
+# Players below this Y level are teleported back to spawn
+void-y: 0
+
+# Hotbar items. Add, remove or move them freely; the key is just an id.
+# Actions: SERVER_SELECTOR, LOBBY_SELECTOR, INFORMATION, PLAYER_VISIBILITY, PVP_SWORD, COMMAND, NONE
+hotbar:
+  server-selector:
+    slot: 0
+    action: SERVER_SELECTOR
+    item:
+      material: COMPASS
+      name: "<#55E6FF>Server Selector <gray>[Right-Click]"
+  pvp-sword:
+    slot: 1
+    action: PVP_SWORD
+    item:
+      material: NETHERITE_SWORD
+      name: "<#FB4F4F>PvP Sword <gray>[Hold To Fight]"
+      unbreakable: true
+      enchantments:
+        sharpness: 1
+  information:
+    slot: 4
+    action: INFORMATION
+    item:
+      material: BELL
+      name: "<#DD63FB>Information <gray>[Right-Click]"
+  player-visibility:
+    slot: 7
+    action: PLAYER_VISIBILITY
+    # Shown while other players are visible
+    item:
+      material: LIME_DYE
+      name: "<yellow>Players <dark_gray>→ <green>Shown <gray>[Right-Click]"
+    # Shown while other players are hidden
+    hidden-item:
+      material: RED_DYE
+      name: "<yellow>Players <dark_gray>→ <red>Hidden <gray>[Right-Click]"
+  lobby-selector:
+    slot: 8
+    action: LOBBY_SELECTOR
+    item:
+      material: CLOCK
+      name: "<#FFFD3C>Lobby Selector <gray>[Right-Click]"
+  # Example for a custom command item:
+  # shop:
+  #   slot: 6
+  #   action: COMMAND
+  #   command: "shop"            # run by the player, without "/"
+  #   item:
+  #     material: EMERALD
+  #     name: "<green>Shop <gray>[Right-Click]"
+
+# Online counts and server switching use the proxy's "BungeeCord" plugin channel
+# (works on BungeeCord and Velocity).
+proxy:
+  # How often online counts are refreshed, in ticks
+  refresh-interval: 40
+
+server-selector:
+  title: "<dark_gray>Server Selector"
+  rows: 3
+  # Optional background item for empty slots, e.g. {material: BLACK_STAINED_GLASS_PANE, name: " "}
+  filler: {}
+  servers:
+    oneblock:
+      # Proxy server name players are sent to
+      server: oneblock
+      # Optional: servers whose player counts are added up for <online> (default: just "server")
+      # count-servers: [oneblock-1, oneblock-2]
+      slot: 10
+      # <online> = players online on this server
+      item:
+        material: GRASS_BLOCK
+        name: "<#FFE13C>OneBlock"
+        lore:
+          - "<dark_gray>Version: 26.2"
+          - ""
+          - "<gray>Make massive islands, purchase processors,"
+          - "<gray>battle with custom weapons, and explore the"
+          - "<gray>wonderful world of Skyblock with passion!"
+          - ""
+          - "<green>⛏ <white>Online: <green><online>"
+          - "<aqua>⚑ <white>Season: <aqua>Beta"
+          - "<yellow>⌚ <white>Released: <yellow>July 5, 2026"
+          - ""
+          - "<#FFE13C>→ <bold><underlined>CLICK</underlined></bold> <white>to Join Skyblock<#FFE13C>!"
+    survival:
+      server: survival
+      slot: 12
+      item:
+        material: OAK_SAPLING
+        name: "<#3FB5FF>Survival"
+        lore:
+          - "<dark_gray>Version: 26.2"
+          - ""
+          - "<gray>Build a house, travel the world, and make"
+          - "<gray>this place your home! Plenty of other friendly"
+          - "<gray>players are excited and waiting for you to join!"
+          - ""
+          - "<green>⛏ <white>Online: <green><online>"
+          - "<aqua>⚑ <white>Season: <aqua>#6"
+          - "<yellow>⌚ <white>Released: <yellow>August 23, 2026"
+          - ""
+          - "<#3FB5FF>→ <bold><underlined>CLICK</underlined></bold> <white>to Join Survival<#3FB5FF>!"
+    lifesteal:
+      server: lifesteal
+      slot: 14
+      item:
+        material: ENCHANTED_GOLDEN_APPLE
+        name: "<#FF4545>Lifesteal"
+        lore:
+          - "<dark_gray>Version: 26.2"
+          - ""
+          - "<gray>Combat other players to become the best"
+          - "<gray>Lifesteal player by killing other opponents"
+          - "<gray>for a heart; if you die, you lose a heart!"
+          - ""
+          - "<green>⛏ <white>Online: <green><online>"
+          - "<aqua>⚑ <white>Season: <aqua>#5"
+          - "<yellow>⌚ <white>Released: <yellow>July 26, 2026"
+          - ""
+          - "<#FF4545>→ <bold><underlined>CLICK</underlined></bold> <white>to Join Lifesteal<#FF4545>!"
+    duels:
+      server: duels
+      slot: 16
+      item:
+        material: DIAMOND_SWORD
+        name: "<#B48CFF>Duels"
+        lore:
+          - "<dark_gray>Version: 26.2"
+          - ""
+          - "<gray>Battle opponents in duels or in an FFA"
+          - "<gray>arena to ensure your success in war!"
+          - "<gray>Don't underestimate your opponent..."
+          - ""
+          - "<green>⛏ <white>Online: <green><online>"
+          - "<aqua>⚑ <white>Season: <aqua>#4"
+          - "<yellow>⌚ <white>Released: <yellow>September 20, 2026"
+          - ""
+          - "<#B48CFF>→ <bold><underlined>CLICK</underlined></bold> <white>to Join Duels<#B48CFF>!"
+
+lobby-selector:
+  title: "<dark_gray>Lobby Selector"
+  rows: 3
+  filler: {}
+  # Proxy name of THIS server. Leave empty to ask the proxy automatically.
+  current-server: ""
+  # Lobby servers: proxy server name -> menu slot
+  servers:
+    Hub-1: 11
+    Hub-2: 13
+    Hub-3: 15
+  # <server> = server name, <online> = players online on it
+  current-item:
+    material: BEACON
+    glint: true
+    name: "<gold><server>"
+    lore:
+      - "<dark_gray>Version: 26.2"
+      - ""
+      - "<green>⛏ <white>Online: <green><online>"
+      - ""
+      - "<red>→ You are already connected to <white><server><red>!"
+  other-item:
+    material: SEA_LANTERN
+    name: "<gold><server>"
+    lore:
+      - "<dark_gray>Version: 26.2"
+      - ""
+      - "<green>⛏ <white>Online: <green><online>"
+      - ""
+      - "<yellow>→ <bold><underlined>CLICK</underlined></bold> <white>to Swap to <yellow><server><white>!"
+
+# Sent when the Information item is used. <player> = player name
+information:
+  - ""
+  - "<bold><gradient:#B57BFF:#E9A8FF>SERVER INFORMATION</gradient></bold>"
+  - "<#55CDFC>✉ <gray>Twitter (X): <click:open_url:'https://x.com/example'><hover:show_text:'<gray>Click to open'><white>twitter.com/example</white></hover></click>"
+  - "<green>✪ <gray>Store: <click:open_url:'https://store.freshsmp.fun'><hover:show_text:'<gray>Click to open'><white>store.example.com</white></hover></click>"
+  - "<#7289DA>✦ <gray>Discord: <click:open_url:'https://discord.gg/freshsmp'><hover:show_text:'<gray>Click to open'><white>discord.gg/example</white></hover></click>"
+  - ""
+
+player-visibility:
+  cooldown-seconds: 3
+
+pvp:
+  # Seconds the sword has to be held before PvP turns on (and away before it turns off again)
+  countdown-seconds: 5
+  # Restore the killer's health after a kill
+  heal-killer: true
+  fall-damage: false
+  # Armor equipped while PvP is active (remove an entry for no armor in that slot)
+  armor:
+    helmet:
+      material: DIAMOND_HELMET
+      unbreakable: true
+    chestplate:
+      material: DIAMOND_CHESTPLATE
+      unbreakable: true
+    leggings:
+      material: DIAMOND_LEGGINGS
+      unbreakable: true
+    boots:
+      material: DIAMOND_BOOTS
+      unbreakable: true
+
+# true = allowed, false = blocked. Players in /build are never blocked.
+# Time, weather, fire spread, mob griefing and mob spawning are vanilla game rules (/gamerule).
+protection:
+  # Right-clicking blocks like doors, buttons, chests or beds
+  block-interaction: false
+  # Right-clicking villagers (trading), animals and rideable mobs, item frames and paintings.
+  # Entities marked as NPC by NPC plugins (e.g. Citizens) are never blocked.
+  entity-interaction: false
+  # Getting into and breaking boats and minecarts
+  vehicles: false
+  # Using nether and end portals
+  portals: false
+  # Natural changes to the map that no game rule covers
+  world:
+    leaf-decay: false
+    # Ice and snow melting, coral dying, farmland turning back into dirt
+    melting: false
+    # Snow and ice forming, concrete powder hardening, cobblestone/obsidian generation
+    forming: false
+    # Grass, mycelium, mushrooms, vines, sculk and fire spreading
+    spreading: false
+    # Crops, saplings, sugar cane, cactus, bamboo, ... growing
+    growing: false
+    # Water and lava flowing
+    liquid-flow: false
+
+# Format: "<sound key> <volume> <pitch>"; use "" to disable a sound
+sounds:
+  menu-open: "minecraft:ui.button.click 0.6 1.2"
+  menu-click: "minecraft:ui.button.click 0.8 1.0"
+  error: "minecraft:entity.villager.no 0.8 1.0"
+  visibility-toggle: "minecraft:block.note_block.pling 0.8 1.6"
+  pvp-countdown: "minecraft:block.note_block.hat 1.0 1.0"
+  pvp-activate: "minecraft:item.armor.equip_netherite 1.0 1.0"
+  pvp-deactivate: "minecraft:item.armor.equip_generic 1.0 0.8"
+  kill: "minecraft:entity.experience_orb.pickup 1.0 1.0"
+  teleport: "minecraft:entity.enderman.teleport 0.6 1.2"
